@@ -1,1 +1,413 @@
-<h1>Portfólio de Julio Martins</h1>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julio Martins | Engenheiro de Computação & Consultor SAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --border: #334155;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+    nav {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Container & Sections */
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 7rem 1.5rem 4rem;
+    }
+    section { margin-bottom: 5.5rem; }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    h2::before {
+      content: ">";
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .timeline-item h3 { font-size: 1.1rem; }
+    .timeline-item .company {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .social-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .social-links a:hover { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">&lt;JulioMartins /&gt;</a>
+      <div class="nav-links">
+        <a href="#experiencia" data-pt="Experiência" data-en="Experience">Experiência</a>
+        <a href="#projetos" data-pt="Projetos & Pesquisa" data-en="Projects & Research">Projetos & Pesquisa</a>
+        <a href="#formacao" data-pt="Formação" data-en="Education">Formação</a>
+        <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN / PT</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge" data-pt="Engenheiro de Computação • Consultor SAP & QA" data-en="Computer Engineer • SAP Consultant & QA">Engenheiro de Computação • Consultor SAP & QA</span>
+      <h1>Julio da Cruz Martins</h1>
+      <p data-pt="Atuo na interseção entre engenharia de software, sistemas corporativos ERP (SAP Business One), garantia de qualidade (QA) e soluções embarcadas de monitoramento IoT/Redes."
+         data-en="Working at the intersection of software engineering, enterprise ERP systems (SAP Business One), quality assurance (QA), and embedded IoT/Network monitoring solutions.">
+        Atuo na interseção entre engenharia de software, sistemas corporativos ERP (SAP Business One), garantia de qualidade (QA) e soluções embarcadas de monitoramento IoT/Redes.
+      </p>
+      <div class="cta-group">
+        <a href="#projetos" class="btn btn-primary" data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</a>
+        <a href="http://lattes.cnpq.br/8709864071233336" target="_blank" rel="noopener" class="btn btn-outline">Currículo Lattes</a>
+        <a href="https://github.com/Juliomarti" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia">
+      <h2 data-pt="Experiência Profissional" data-en="Professional Experience">Experiência Profissional</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3 data-pt="Consultor Técnico SAP Business One (Pleno) & Analista de QA" data-en="Mid-Level SAP Business One Technical Consultant & QA Analyst">Consultor Técnico SAP Business One (Pleno) & Analista de QA</h3>
+          <div class="company">Liberali • SAP Gold Partner</div>
+          <p data-pt="Implantação, parametrização, depuração em C#, consultas SQL Server/HANA, documentação técnica (DET) e validação de qualidade (QA) em add-ons especializados para o agronegócio (Farm4All Sementeira, B1ACM, WMS)."
+             data-en="Implementation, parameterization, C# debugging, SQL Server/HANA queries, technical specification docs (DET), and quality assurance (QA) for agribusiness ERP add-ons (Farm4All Sementeira, B1ACM, WMS).">
+            Implantação, parametrização, depuração em C#, consultas SQL Server/HANA, documentação técnica (DET) e validação de qualidade (QA) em add-ons especializados para o agronegócio (Farm4All Sementeira, B1ACM, WMS).
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h3 data-pt="Suporte de Infraestrutura de TI" data-en="IT Infrastructure Support">Suporte de Infraestrutura de TI</h3>
+          <div class="company">SECEL-MT</div>
+          <p data-pt="Manutenção de redes, conectividade e suporte técnico operacional em ambientes críticos e eventos de grande porte (Arena Pantanal e órgãos estaduais)."
+             data-en="Network maintenance, connectivity, and operational technical support in critical environments and large-scale venues (Arena Pantanal and state facilities).">
+            Manutenção de redes, conectividade e suporte técnico operacional em ambientes críticos e eventos de grande porte (Arena Pantanal e órgãos estaduais).
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h3 data-pt="Apoio Técnico e Operação de Sistemas" data-en="Technical Support & Systems Operations">Apoio Técnico e Operação de Sistemas</h3>
+          <div class="company">Polícia Civil de Mato Grosso</div>
+          <p data-pt="Operação de sistemas informatizados de inteligência e captura de dados veiculares no setor de investigação preliminar."
+             data-en="Operation of computerized intelligence and vehicle data capture systems within the preliminary investigation division.">
+            Operação de sistemas informatizados de inteligência e captura de dados veiculares no setor de investigação preliminar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos & Pesquisa -->
+    <section id="projetos">
+      <h2 data-pt="Projetos & Produção Científica" data-en="Projects & Scientific Publications">Projetos & Produção Científica</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-meta">IoT • SNMP • ZABBIX</div>
+          <h3 data-pt="Monitoramento Ambiental em Infraestrutura de TI" data-en="Environmental Monitoring in IT Infrastructure">Monitoramento Ambiental em Infraestrutura de TI</h3>
+          <p data-pt="Dispositivo embarcado baseado em microcontroladores ESP32/WT32-ETH01 e sensores DHT22 com agente SNMP nativo para telemetria térmica de racks e data centers integrada ao Zabbix."
+             data-en="Embedded hardware using ESP32/WT32-ETH01 microcontrollers and DHT22 sensors with native SNMP agent for rack/data center thermal telemetry integrated into Zabbix.">
+            Dispositivo embarcado baseado em microcontroladores ESP32/WT32-ETH01 e sensores DHT22 com agente SNMP nativo para telemetria térmica de racks e data centers integrada ao Zabbix.
+          </p>
+          <div class="tags">
+            <span class="tag">C/C++</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">SNMP</span>
+            <span class="tag">Zabbix</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">ERP • C# • SQL</div>
+          <h3 data-pt="Customizações & QA em Ecossistema SAP B1" data-en="Customizations & QA in SAP B1 Ecosystem">Customizações & QA em Ecossistema SAP B1</h3>
+          <p data-pt="Análise de regras de negócio, automação de testes funcionais, queries de auditoria de estoque/produção e especificação técnica de integrações para grandes operações agrícolas."
+             data-en="Business rules analysis, functional test automation, inventory/production audit queries, and technical integration specs for large-scale agricultural operations.">
+            Análise de regras de negócio, automação de testes funcionais, queries de auditoria de estoque/produção e especificação técnica de integrações para grandes operações agrícolas.
+          </p>
+          <div class="tags">
+            <span class="tag">SAP Business One</span>
+            <span class="tag">C#</span>
+            <span class="tag">SQL</span>
+            <span class="tag">QA</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">ARTIGO PUBLICADO • WORKIF</div>
+          <h3 data-pt="Monitoramento Acústico em Salas de Aula" data-en="Classroom Acoustic Noise Monitoring">Monitoramento Acústico em Salas de Aula</h3>
+          <p data-pt="Estudo aplicado de sensoriamento e análise de níveis de ruído em ambiente acadêmico no IFMT Campus Cuiabá, publicado nos anais do WorkIF."
+             data-en="Applied sensing study and analysis of acoustic noise levels in academic classrooms at IFMT Campus Cuiabá, published in the WorkIF proceedings.">
+            Estudo aplicado de sensoriamento e análise de níveis de ruído em ambiente acadêmico no IFMT Campus Cuiabá, publicado nos anais do WorkIF.
+          </p>
+          <div class="tags">
+            <span class="tag">Sistemas Embarcados</span>
+            <span class="tag">Pesquisa</span>
+            <span class="tag">IFMT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formação -->
+    <section id="formacao">
+      <h2 data-pt="Formação Acadêmica & Especialização" data-en="Education & Specialization">Formação Acadêmica & Especialização</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-meta">GRADUAÇÃO • IFMT</div>
+          <h3 data-pt="Bacharelado em Engenharia de Computação" data-en="B.Sc. in Computer Engineering">Bacharelado em Engenharia de Computação</h3>
+          <p data-pt="Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso (IFMT). Ênfase em arquitetura de computadores, redes, sistemas embarcados e desenvolvimento de software."
+             data-en="Federal Institute of Education, Science and Technology of Mato Grosso (IFMT). Focus on computer architecture, networks, embedded systems, and software development.">
+            Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso (IFMT). Ênfase em arquitetura de computadores, redes, sistemas embarcados e desenvolvimento de software.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-meta">PÓS-GRADUAÇÃO • UFSCar</div>
+          <h3 data-pt="Desenvolvimento de Software com Inteligência Artificial" data-en="Software Development with Artificial Intelligence">Desenvolvimento de Software com Inteligência Artificial</h3>
+          <p data-pt="Especialização Lato Sensu pela Universidade Federal de São Carlos (UFSCar), focada em engenharia de software moderna e aplicações de IA."
+             data-en="Lato Sensu Specialization at Federal University of São Carlos (UFSCar), focused on modern software engineering and AI applications.">
+            Especialização Lato Sensu pela Universidade Federal de São Carlos (UFSCar), focada em engenharia de software moderna e aplicações de IA.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="social-links">
+      <a href="https://github.com/Juliomarti" target="_blank" rel="noopener">GitHub</a>
+      <a href="http://lattes.cnpq.br/8709864071233336" target="_blank" rel="noopener">Plataforma Lattes</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p>© 2026 Julio da Cruz Martins • Cuiabá, MT</p>
+  </footer>
+
+  <script>
+    let currentLang = 'pt';
+    function toggleLanguage() {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      document.querySelectorAll('[data-pt]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+  </script>
+</body>
+</html>
