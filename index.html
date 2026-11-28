@@ -132,9 +132,14 @@
       align-items: center;
       text-align: center;
       padding: 2rem 1.5rem;
-      background:
-        linear-gradient(rgba(8, 13, 22, 0.72), rgba(7, 11, 18, 0.82)),
-        url('./fundo-rede.jpg') center/cover no-repeat fixed;
+      background-color: #0b1320;
+      background-image:
+        linear-gradient(rgba(8, 13, 22, 0.25), rgba(7, 11, 18, 0.38)),
+        url('./rede-fundo.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: #ffffff;
     }
     .intro-hello {
@@ -160,7 +165,7 @@
       font-size: clamp(0.8rem, 1.5vw, 0.98rem);
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #d4d4d4;
+      color: #e5e7eb;
       margin-bottom: 2.4rem;
     }
     .intro-roles span {
@@ -172,7 +177,8 @@
       align-items: center;
       gap: 10px;
       padding: 15px 34px;
-      border: 2px solid rgba(255, 255, 255, 0.32);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(5, 10, 18, 0.35);
       color: #ffffff;
       text-decoration: none;
       font-size: 0.8rem;
@@ -411,6 +417,7 @@
     }
 
     @media (max-width: 768px) {
+      #intro { background-attachment: scroll; }
       .menu-box { left: 5%; }
       .about-intro { flex-direction: column; text-align: center; }
       .about-grid { grid-template-columns: 1fr; }
